@@ -1,0 +1,340 @@
+/* ==========================================================
+   BiciRuta · Alquiler · Hoja de estilos (UT 6 · Fase 5)
+   Autor: Arya Jafari Samarghandi
+   Única hoja externa: sin atributos style ni bloques <style>.
+   Sin !important.
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   3. COLOR Y CONTRASTE AA (medido con WebAIM Contrast Checker)
+   - Texto #222222 sobre blanco ................. 15,9:1   AA
+   - Crema #F4EAD8 sobre verde #152A1D .......... 12,75:1  AA (cabecera, pie, cabecera de tabla)
+   - Naranja #E6945A sobre verde #152A1D ........ 6,33:1   AA (menú activo)
+   - Verde #152A1D sobre naranja #E6945A ........ 6,33:1   AA (botón)
+   - Naranja oscuro #A0501C sobre blanco ........ 5,73:1   AA (enlaces del texto)
+   - Gris #595959 sobre blanco .................. 7:1      AA (notas, pie de tabla)
+   - Naranja #E6945A sobre blanco ............... 2,4:1    NO AA -> solo bordes y detalles
+   ---------------------------------------------------------- */
+
+/* ==========================================================
+   4. MODELO DE CAJA
+   ========================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================================
+   TIPOGRAFÍA (todo en rem)
+   ========================================================== */
+
+/* Selector de etiqueta */
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #222222;
+  background-color: #ffffff;
+}
+
+h1,
+h2,
+h3 {
+  color: #152A1D;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+  margin: 2.5rem 0 1rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 3px solid #E6945A;
+}
+
+h3 {
+  font-size: 1.25rem;
+  margin: 0.75rem 0 0.5rem;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: #A0501C;
+}
+
+/* Pseudoclase: el enlace cambia al pasar el ratón */
+a:hover {
+  color: #152A1D;
+}
+
+/* ==========================================================
+   ENLACE «SALTAR AL CONTENIDO»
+   Oculto hasta que recibe el foco con el teclado (sin position,
+   que es de la UT 7).
+   ========================================================== */
+.saltar {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  background-color: #E6945A;
+  color: #152A1D;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Pseudoclase :focus -> aparece al pulsar Tab */
+.saltar:focus {
+  height: auto;
+  padding: 0.75rem;
+}
+
+/* ==========================================================
+   CABECERA Y MENÚ
+   ========================================================== */
+.cabecera {
+  background-color: #152A1D;
+  padding: 1rem 1.5rem;
+}
+
+.cabecera img {
+  display: block;
+  width: 15rem;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+/* Combinador hijo: solo los li hijos directos de la lista del menú */
+.menu > ul > li {
+  display: inline-block;
+  margin-right: 1.25rem;
+}
+
+.menu a {
+  color: #F4EAD8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Selector de atributo: página actual en naranja */
+.menu a[aria-current="page"] {
+  color: #E6945A;
+  border-bottom: 2px solid #E6945A;
+}
+
+/* ==========================================================
+   CONTENIDO CENTRADO CON ANCHO MÁXIMO
+   ========================================================== */
+
+/* Selector de id */
+#contenido {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 0;
+}
+
+/* Combinador hermano adyacente: la entradilla tras el h1 más grande */
+h1 + .texto {
+  font-size: 1.25rem;
+}
+
+/* ----------------------------------------------------------
+   2. DEMOSTRACIÓN DE ESPECIFICIDAD
+   Dos reglas compiten por el color del texto de las tarjetas:
+     .texto            -> (0,1,0)  #595959
+     .bici .texto      -> (0,2,0)  #222222  <- GANA
+   Aunque .texto se escribiera después en la hoja, seguiría
+   perdiendo: el orden solo decide cuando la especificidad empata.
+   ---------------------------------------------------------- */
+.bici .texto {
+  color: #222222;
+}
+
+/* Selector de clase */
+.texto {
+  color: #595959;
+  margin: 0 0 1rem;
+}
+
+/* El primer párrafo de la página sí debe verse oscuro:
+   #contenido > .texto -> (1,1,0) gana a .texto (0,1,0) */
+#contenido > .texto {
+  color: #222222;
+}
+
+/* ==========================================================
+   TARJETAS DE LAS BICIS
+   ========================================================== */
+.bici {
+  display: inline-block;
+  vertical-align: top;
+  width: 300px;
+  margin: 0 1rem 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid #d9d2c3;
+  border-radius: 0.75rem;
+  background-color: #FBF6EC;
+}
+
+.bici img {
+  display: block;
+  border-radius: 0.5rem;
+}
+
+/* ==========================================================
+   TABLA DE TARIFAS
+   ========================================================== */
+.tarifas {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+.tarifas caption {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.tarifas th,
+.tarifas td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #d9d2c3;
+  text-align: left;
+}
+
+/* Descendiente: cabecera de columnas en verde y crema */
+.tarifas thead th {
+  background-color: #152A1D;
+  color: #F4EAD8;
+}
+
+/* Pseudoclase estructural: filas pares en crema */
+.tarifas tbody tr:nth-child(even) {
+  background-color: #F4EAD8;
+}
+
+/* Pseudoclase :hover en las filas */
+.tarifas tbody tr:hover {
+  background-color: #FBF6EC;
+}
+
+.tarifas tfoot td {
+  font-size: 0.875rem;
+  color: #595959;
+  border-bottom: none;
+}
+
+/* ==========================================================
+   VÍDEO
+   ========================================================== */
+figure {
+  margin: 0;
+}
+
+figcaption {
+  font-size: 0.875rem;
+  color: #595959;
+  margin-top: 0.5rem;
+}
+
+/* Selector de atributo: enlaces que descargan un .mp4 */
+a[href$=".mp4"] {
+  font-weight: 600;
+}
+
+/* ==========================================================
+   BOLETÍN (aside)
+   ========================================================== */
+.lateral {
+  max-width: calc(1000px - 3rem); /* mismo ancho que el texto de #contenido */
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background-color: #F4EAD8;
+  border-left: 6px solid #E6945A;
+  border-radius: 0 0.75rem 0.75rem 0;
+}
+
+.lateral h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+  border-bottom: none;
+}
+
+.boletin label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+/* Selector de atributo: campo de correo */
+input[type="email"] {
+  width: 100%;
+  max-width: 22rem;
+  padding: 0.5rem 0.75rem;
+  margin: 0 0.5rem 0.75rem 0;
+  font: inherit;
+  border: 2px solid #595959;
+  border-radius: 0.5rem;
+}
+
+input[type="email"]:focus-visible {
+  outline: 3px solid #152A1D;
+  outline-offset: 2px;
+}
+
+.boton {
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  color: #152A1D;
+  background-color: #E6945A;
+  border: 2px solid #E6945A;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* Pseudoclases :hover y :focus-visible */
+.boton:hover {
+  background-color: #152A1D;
+  border-color: #152A1D;
+  color: #F4EAD8;
+}
+
+.boton:focus-visible {
+  outline: 3px solid #152A1D;
+  outline-offset: 3px;
+}
+
+/* ==========================================================
+   PIE
+   ========================================================== */
+.pie {
+  background-color: #152A1D;
+  color: #F4EAD8;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.pie p {
+  margin: 0;
+}
