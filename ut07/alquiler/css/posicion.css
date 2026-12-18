@@ -1,0 +1,80 @@
+/* ==========================================================
+   BiciRuta · Alquiler · Posicionamiento (UT 7 · Fase 5)
+   Autor: Arya Jafari Samarghandi
+   Se carga después de estilos.css (la hoja de la UT 6).
+
+   4. ORDEN DE LAS CAPAS (z-index), de abajo arriba
+      1  .insignia      solo tiene que estar sobre su foto. Va por
+                        debajo de la cabecera para no asomar por
+                        encima de ella al desplazarse.
+     10  .cabecera      tapa el contenido que pasa por debajo.
+     20  .saltar:focus  el enlace «Saltar al contenido» aparece
+                        arriba al pulsar Tab. Si quedara debajo de
+                        la cabecera, quien navega con teclado no
+                        lo vería.
+   ========================================================== */
+
+/* 1. Flujo modificado con display ------------------------- */
+
+/* Menú: enlaces inline-block para que el padding vertical cuente */
+.menu > ul > li { margin-right: 0.5rem; }
+.menu a {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+}
+.menu a:hover { color: #E6945A; }
+.menu a[aria-current="page"] { border: 2px solid #E6945A; }
+
+/* Aviso que solo tiene sentido en papel */
+.solo-imprimir { display: none; }
+
+@media print {
+  .solo-imprimir {
+    display: block;
+    padding: 0.5rem 1rem;
+    border: 1px solid #222222;
+  }
+  .cabecera { position: static; }   /* en papel no hay desplazamiento */
+  .lateral { display: none; }       /* el formulario no sirve impreso */
+}
+
+/* 2. Cabecera fija ---------------------------------------- */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.cabecera img { width: 160px; }
+html { scroll-padding-top: 9rem; }  /* «Saltar» no deja el h1 tapado */
+
+/* 3. Elemento superpuesto: absolute dentro de relative ---- */
+.foto { position: relative; }       /* contenedor de referencia */
+.insignia {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  padding: 0.125rem 0.75rem;
+  border-radius: 999px;
+  background-color: #E6945A;        /* se ve sobre las dos fotos, la clara y la oscura */
+  color: #152A1D;                   /* 6,33:1 sobre el naranja */
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* 4. Capa superior: enlace de salto al recibir el foco ---- */
+.saltar:focus {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+}
+
+/* En móvil la tabla no cabía y desplazaba toda la página ---- */
+@media (max-width: 480px) {
+  .tarifas th,
+  .tarifas td { padding: 0.5rem; }
+}

@@ -1,0 +1,142 @@
+/* ==========================================================
+   BiciRuta · Posicionamiento (UT 7)
+   Autor: Arya Jafari Samarghandi
+   estilos.css no se modifica (es la hoja de la práctica 06).
+
+   ORDEN DE LAS CAPAS (z-index), de abajo arriba
+     sin z-index  contenido normal de la página
+      1  .insignia   sobre su foto, por debajo de la cabecera
+     10  .cabecera   tapa el contenido al desplazarse (lleva
+                     dentro el carrito, que sube con ella)
+     20  .cookies    siempre visible, incluso sobre la cabecera
+   Se usan saltos de 10 para poder meter capas intermedias.
+   ========================================================== */
+
+/* Fase 1 · display y overflow --------------------------- */
+.categorias { background-color: #F4EAD8; }
+.categorias ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+  white-space: nowrap;        /* todo en una sola línea */
+  overflow-x: auto;           /* scroll horizontal solo si no cabe */
+}
+.categorias li { display: inline-block; margin-right: 0.5rem; }
+.categorias a {
+  display: inline-block;      /* respeta el padding vertical sin saltar de línea */
+  padding: 0.4rem 1rem;
+  border-radius: 999px;       /* forma de píldora */
+  background-color: #152A1D;
+  color: #F4EAD8;
+  text-decoration: none;
+}
+
+.descripcion {
+  white-space: nowrap;        /* no parte el texto en varias líneas */
+  overflow: hidden;           /* recorta lo que se sale */
+  text-overflow: ellipsis;    /* pone los puntos suspensivos */
+}
+
+.agotado { display: none; }   /* ni se ve ni deja hueco */
+
+/* Fase 2 · cabecera fija --------------------------------- */
+.cabecera {
+  position: sticky;           /* ocupa su sitio y luego se pega arriba */
+  top: 0;
+  z-index: 10;                /* el contenido pasa por debajo */
+}
+.cabecera > img { width: 160px; }
+
+/* Al saltar a #catalogo, la cabecera no tapa el título */
+html { scroll-padding-top: 9rem; }
+
+/* Fase 3 · insignias y panel del carrito ----------------- */
+.foto { position: relative; } /* contenedor de referencia de .insignia */
+
+.insignia {
+  position: absolute;         /* sale del flujo: ya no ocupa línea bajo la foto */
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background-color: #152A1D;
+  color: #F4EAD8;             /* 12,8:1 sobre el verde */
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.carrito {
+  position: absolute;         /* respecto a .cabecera, que es sticky */
+  top: 1rem;
+  right: 1.5rem;              /* y a la vez es la referencia de su panel */
+}
+.carrito summary {
+  padding: 0.4rem 1rem;
+  border: 2px solid #E6945A;
+  border-radius: 6px;
+  color: #F4EAD8;
+  font-weight: 600;
+  cursor: pointer;
+}
+.carrito summary:focus-visible { outline: 3px solid #F4EAD8; outline-offset: 2px; }
+
+.panel-carrito {
+  position: absolute;         /* respecto a .carrito: flota y no empuja nada */
+  top: calc(100% + 0.5rem);   /* justo debajo del botón, con medio rem */
+  right: 0;
+  width: 18rem;
+  max-width: calc(100vw - 3rem); /* en móvil no se sale de la pantalla */
+  padding: 1rem;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+.panel-carrito p { margin: 0 0 0.5rem; }
+.panel-carrito ul { margin: 0 0 0.75rem; padding-left: 1.25rem; }
+
+/* Fase 4 · z-index y aviso de cookies -------------------- */
+.cookies {
+  position: fixed;            /* respecto a la ventana */
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 20;                /* por encima de la cabecera (10) */
+  padding: 0.75rem 1.25rem;
+  border: 2px solid #E6945A;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+.cookies p { margin: 0; }
+.cookies .boton { margin-left: 0.5rem; }
+
+.pie { padding-bottom: 9rem; } /* hueco para que el aviso no tape el texto */
+
+/* Ampliación ---------------------------------------------- */
+
+/* Container query: depende del ancho de la foto, no de la ventana */
+.foto { container-type: inline-size; }
+@container (max-width: 220px) {
+  .insignia { padding: 0 0.5rem; font-size: 0.75rem; }
+}
+
+/* Barra de progreso de lectura, pegada al borde inferior de la cabecera */
+@supports (animation-timeline: scroll()) {
+  .cabecera::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 4px;
+    background-color: #E6945A;
+    transform-origin: left;
+    animation: progreso linear both;
+    animation-timeline: scroll(root block); /* siempre después de animation */
+  }
+}
+@keyframes progreso {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}

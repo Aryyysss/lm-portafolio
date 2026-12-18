@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La trampa del z-index</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    .cabecera { position: sticky; top: 0; z-index: 10; background: #152A1D; color: #F4EAD8; padding: 16px; }
+    /* SOLUCIÓN: sin z-index, .contenido ya no crea contexto de apilamiento
+       y el fondo del modal compite directamente con la cabecera (20 > 10) */
+    .contenido { position: relative; padding: 16px; }
+    .tarjeta { height: 400px; margin-bottom: 16px; background: #F4EAD8; padding: 16px; }
+    .modal-fondo { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, .6);
+                   display: grid; place-items: center; }
+    .modal { background: #fff; padding: 24px; border-radius: 8px; max-width: 320px; }
+  </style>
+</head>
+<body>
+  <header class="cabecera">BiciRuta · cabecera fija (z-index: 10)</header>
+  <main class="contenido">
+    <div class="tarjeta">Tarjeta 1</div>
+    <div class="tarjeta">Tarjeta 2</div>
+    <div class="modal-fondo">
+      <div class="modal" role="dialog" aria-labelledby="t-modal">
+        <h1 id="t-modal">Producto añadido</h1>
+        <p>Ahora el fondo oscuro también tapa la cabecera.</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
